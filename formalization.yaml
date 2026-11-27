@@ -28,6 +28,7 @@ sources:
       - "OEIS contributors"
     contributors:
       - name: "Alexander Violette"
+        role: "found the four-prime-factor 2-hyperperfect number"
     id: "https://oeis.org/A007593"
     type: "OEIS entry"
     location: "https://oeis.org/A007593"
