@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A 2-hyperperfect number not of the form 3^m(3^(m+1) − 2)"
+  description: >-
+    A Lean 4 proof of the Formal Conjectures statement that not every 2-hyperperfect number has
+    the form 3^m(3^(m+1) − 2) with 3^(m+1) − 2 prime. The witness is A. Violette's number
+    N = 3^16 · 129140227 · 256572153302107 · 225205396855537107298933866373 (OEIS A007593).
+    The three large factors are proved prime by Lucas (Pratt) certificates, with all modular
+    powers computed by a verified square-and-multiply function in the kernel. The divisor sum
+    follows from the multiplicativity of σ, and a finite check excludes the special form.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11A41"]
+
+sources:
+  - title: "A007593: 2-hyperperfect numbers"
+    authors:
+      - "OEIS contributors"
+    contributors:
+      - name: "Alexander Violette"
+    id: "https://oeis.org/A007593"
+    type: "OEIS entry"
+    location: "https://oeis.org/A007593"
+    relationship: "background"
+    note: >-
+      Records the 2-hyperperfect number N with four distinct prime factors (A. Violette, June
+      2026), as cited by Formal Conjectures. This project uses that number as its witness.
+    license: "CC BY-SA 4.0"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: Wikipedia/HyperperfectNumber.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/HyperperfectNumber.lean"
+    relationship: "formalizes"
+    note: >-
+      Source of the Lean statement two_hyperperfect_characterization, proved here verbatim, and
+      of the definition IsHyperperfect, copied verbatim (Apache License 2.0). The statement
+      carries no proof there.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: the Formal Conjectures statement is proved as stated, with no sorry, no
+    native_decide and only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib and Python (sympy). It
+        checked the witness numerically, computed Lucas witnesses and the factorizations of
+        p − 1 for each prime in the certificate tree, and wrote the Lean proof, compiling it
+        repeatedly.
+      cost:
+        wall_time: "about one hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to work autonomously on whichever registry entry it judged
+        easiest to prove or disprove.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: "None. The theorem and the definition are copied verbatim from Formal Conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement and definition were compared character by character with the Formal
+    Conjectures file at the commit above. The witness was also checked with sympy. No
+    independent human mathematical review has been performed.
+
+alignment:
+  namespace: "HyperperfectNumber"
+  statements:
+    - source: "2-hyperperfect characterization (Formal Conjectures)"
+      lean: "HyperperfectNumber.two_hyperperfect_characterization"
+      module: "Challenge"
+      status: "proved"
+      note: "A counterexample to the characterization of 2-hyperperfect numbers."
+
+acknowledgements: >-
+  Mathlib (in particular lucas_primality); the Formal Conjectures project for the statement and
+  definition; A. Violette for the number; Palomar's starter template.
